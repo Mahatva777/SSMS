@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS - Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      :root {
+  --primary-blue: #1e3a8a;
+  --primary-blue-dark: #1e40af;
+  --secondary-purple: #7c3aed;
+  --success-green: #059669;
+  --warning-orange: #d97706;
+  --error-red: #dc2626;
+  --neutral-gray: #f3f4f6;
+  --neutral-gray-light: #ffffff;
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --border-light: #e5e7eb;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 32px;
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+}
+body {
+  font-family: var(--font-family);
+  background: var(--neutral-gray);
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+}
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: #fff;
+  border-right: 1px solid var(--border-light);
+  height: 100vh;
+  padding: var(--spacing-lg) var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  position: relative;
+}
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin: 0;
+}
+.sidebar-menu li {
+  list-style: none;
+}
+.sidebar-menu li a {
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  color: var(--text-dark);
+  display: block;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+}
+.sidebar-menu li a.active,
+.sidebar-menu li a:hover {
+  background: rgba(30,58,138,0.08);
+  color: var(--primary-blue);
+}
+.main-content {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  background: var(--neutral-gray);
+  min-height: 100vh;
+}
+.header {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 70px;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px,1fr));
+  gap: var(--spacing-lg);
+}
+.stat-card {
+  background: #fff;
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+.stat-icon {
+  font-size: 32px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--neutral-gray);
+}
+.stat-content h3 {
+  color: var(--text-light);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+.stat-value {
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--primary-blue);
+}
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-lg);
+  width: 100%;
+  align-items: start;
+}
+.card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+.card-header {
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.announcement-item {
+  background: var(--neutral-gray);
+  border-left: 3px solid var(--primary-blue);
+  margin-bottom: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-lg);
+}
+.table-container { 
+  width: 100%;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+table th, table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 14px;
+}
+table thead tr {
+  background: var(--neutral-gray);
+}
+.progress-bar {
+  background: var(--border-light);
+  height: 8px;
+  width: 100%;
+  border-radius: 4px;
+  margin-top: 3px;
+}
+.progress-fill {
+  height: 8px;
+  background: linear-gradient(90deg, var(--primary-blue), var(--secondary-purple));
+  border-radius: 4px;
+}
+.badge {
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge.success { background: #e5faf1; color: var(--success-green);}
+.badge.warning { background: #fbeee5; color: var(--warning-orange);}
+.badge.error { background: #fde2e2; color: var(--error-red);}
+.badge.info { background: #e5eefa; color: var(--primary-blue);}
+.card:last-child { margin-bottom: 0;}
+
+@media (max-width:1024px) {
+  .dashboard-layout { flex-direction: column;}
+  .sidebar { width: 100vw; min-width: 0; height: auto; flex-direction: row; flex-wrap: wrap;}
+  .main-content { margin-left: 0;}
+  .content-grid { grid-template-columns: 1fr;}
+}
+@media (max-width:768px) {
+  .sidebar { flex-direction: column;}
+  .main-content, .card {padding:16px;}
+}
+@media (max-width: 600px){
+  .sidebar {display: none;}
+  .main-content {padding: 6px;}
+  .content-grid {gap: 6px;}
+  .card {padding: 10px;}
+}
+
+
+</style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-wrapper">
+            <div class="login-box">
+                <div class="login-header">
+                    <div class="logo">SMS</div>
+                    <h1>Smart Student Management</h1>
+                    <p>Streamline Your Academic Journey</p>
+                </div>
+
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="role">Select Role</label>
+                        <select id="role" class="form-input" required>
+                            <option value="">Choose your role...</option>
+                            <option value="student">Student</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email or Roll Number</label>
+                        <input 
+                            type="text" 
+                            id="email" 
+                            class="form-input" 
+                            placeholder="Enter your email or roll number"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrapper">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                class="form-input" 
+                                placeholder="Enter your password"
+                                required
+                            />
+                            <button type="button" class="password-toggle" id="togglePassword">
+                                <span class="eye-icon">👁️</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="remember" />
+                        <label for="remember">Remember me</label>
+                    </div>
+
+                    <button type="submit" class="submit-button" id="submitBtn">
+                        Login
+                    </button>
+                </form>
+
+                <div class="login-footer">
+                    <a href="#forgot">Forgot Password?</a>
+                    <span> | </span>
+                    <a href="#signup">Create Account</a>
+                </div>
+
+                <div class="login-social">
+                    <p>Or continue with</p>
+                    <div class="social-buttons">
+                        <button class="social-btn google">Google</button>
+                        <button class="social-btn microsoft">Microsoft</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-side-image">
+                <div class="side-content">
+                    <h2>Welcome to SMS</h2>
+                    <p>Manage your academic life efficiently with our Smart Student Management System</p>
+                    <ul class="features-list">
+                        <li>📊 Track Your Grades</li>
+                        <li>📅 Monitor Attendance</li>
+                        <li>📝 Submit Assignments</li>
+                        <li>💬 Communicate with Professors</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

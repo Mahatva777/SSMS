@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS - Student Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-logo">SMS</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#dashboard" class="active">📊 Dashboard</a></li>
+                <li><a href="#grades">📈 Grades</a></li>
+                <li><a href="#attendance">📅 Attendance</a></li>
+                <li><a href="#schedule">🕐 Schedule</a></li>
+                <li><a href="#assignments">📝 Assignments</a></li>
+                <li><a href="#communication">💬 Communication</a></li>
+                <li><a href="#profile">👤 Profile</a></li>
+                <li><a href="#settings">⚙️ Settings</a></li>
+                <li><a href="index.html" onclick="logout()">🚪 Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <header class="header">
+                <div class="header-left">
+                    <h1>Welcome back, <span id="userName">Student</span>! 👋</h1>
+                    <p>Here's your academic overview</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <span>🔍</span>
+                        <input type="text" placeholder="Search courses, grades...">
+                    </div>
+                    <div class="notification-icon">🔔</div>
+                    <div class="profile-icon">👤</div>
+                </div>
+            </header>
+
+            <!-- STATS GRID -->
+            <div class="stats-grid">
+                <div class="stat-card gpa">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3>Current GPA</h3>
+                        <div class="stat-value" id="gpaValue">3.85</div>
+                    </div>
+                </div>
+                <div class="stat-card attendance">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-content">
+                        <h3>Attendance</h3>
+                        <div class="stat-value" id="attendanceValue">92%</div>
+                    </div>
+                </div>
+                <div class="stat-card assignments">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-content">
+                        <h3>Pending Assignments</h3>
+                        <div class="stat-value" id="assignmentsValue">3</div>
+                    </div>
+                </div>
+                <div class="stat-card classes">
+                    <div class="stat-icon">🎓</div>
+                    <div class="stat-content">
+                        <h3>Upcoming Classes</h3>
+                        <div class="stat-value" id="classesValue">5</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENT GRID -->
+            <div class="content-grid">
+                <!-- LEFT COLUMN -->
+                <div>
+                    <!-- ANNOUNCEMENTS CARD -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>📢 Recent Announcements</h2>
+                            <button onclick="viewAllAnnouncements()">View All</button>
+                        </div>
+                        <div id="announcementsList">
+                            <div class="announcement-item">
+                                <h4>Mid-Semester Exam Schedule Released</h4>
+                                <p>The mid-semester exams will begin from next week. Check your schedule tab for details.</p>
+                                <span class="announcement-date">2 hours ago</span>
+                            </div>
+                            <div class="announcement-item">
+                                <h4>New Library Hours</h4>
+                                <p>The library will now be open from 7 AM to 10 PM, Monday to Friday.</p>
+                                <span class="announcement-date">1 day ago</span>
+                            </div>
+                            <div class="announcement-item">
+                                <h4>Assignment Submission Deadline Extended</h4>
+                                <p>The deadline for CS301 assignment has been extended to next Friday.</p>
+                                <span class="announcement-date">3 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- QUICK STATS CARD -->
+                    <div class="card mt-lg">
+                        <div class="card-header">
+                            <h2>📊 Grade Distribution</h2>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Course</th>
+                                        <th>Progress</th>
+                                        <th>Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Data Structures</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 85%"></div>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge success">A</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Web Development</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 78%"></div>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge info">B+</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Database Management</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 92%"></div>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge success">A</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Software Engineering</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 88%"></div>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge success">A</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div>
+                    <!-- CALENDAR CARD -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>📅 This Month</h2>
+                        </div>
+                        <div class="calendar-container">
+                            <div class="calendar-header">
+                                <button onclick="previousMonth()">← Previous</button>
+                                <h3 id="monthYear">November 2025</h3>
+                                <button onclick="nextMonth()">Next →</button>
+                            </div>
+                            <div class="calendar-grid">
+                                <div class="calendar-day-header">Sun</div>
+                                <div class="calendar-day-header">Mon</div>
+                                <div class="calendar-day-header">Tue</div>
+                                <div class="calendar-day-header">Wed</div>
+                                <div class="calendar-day-header">Thu</div>
+                                <div class="calendar-day-header">Fri</div>
+                                <div class="calendar-day-header">Sat</div>
+                                
+                                <div class="calendar-day"></div>
+                                <div class="calendar-day"></div>
+                                <div class="calendar-day"></div>
+                                <div class="calendar-day"></div>
+                                <div class="calendar-day"></div>
+                                <div class="calendar-day">1</div>
+                                <div class="calendar-day">2</div>
+                                
+                                <div class="calendar-day">3</div>
+                                <div class="calendar-day">4</div>
+                                <div class="calendar-day">5</div>
+                                <div class="calendar-day">6</div>
+                                <div class="calendar-day">7</div>
+                                <div class="calendar-day">8</div>
+                                <div class="calendar-day">9</div>
+                                
+                                <div class="calendar-day">10</div>
+                                <div class="calendar-day">11</div>
+                                <div class="calendar-day">12</div>
+                                <div class="calendar-day">13</div>
+                                <div class="calendar-day">14</div>
+                                <div class="calendar-day">15</div>
+                                <div class="calendar-day">16</div>
+                                
+                                <div class="calendar-day">17</div>
+                                <div class="calendar-day">18</div>
+                                <div class="calendar-day">19</div>
+                                <div class="calendar-day">20</div>
+                                <div class="calendar-day">21</div>
+                                <div class="calendar-day">22</div>
+                                <div class="calendar-day">23</div>
+                                
+                                <div class="calendar-day">24</div>
+                                <div class="calendar-day">25</div>
+                                <div class="calendar-day">26</div>
+                                <div class="calendar-day">27</div>
+                                <div class="calendar-day">28</div>
+                                <div class="calendar-day">29</div>
+                                <div class="calendar-day">30</div>
+                                
+                                <div class="calendar-day today">3</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UPCOMING EVENTS -->
+                    <div class="card mt-lg">
+                        <div class="card-header">
+                            <h2>📌 Upcoming Events</h2>
+                        </div>
+                        <div id="eventsList">
+                            <div class="announcement-item">
+                                <h4>CS301 Assignment Due</h4>
+                                <span class="announcement-date">Due: Tomorrow at 11:59 PM</span>
+                            </div>
+                            <div class="announcement-item">
+                                <h4>Database Exam</h4>
+                                <span class="announcement-date">In 4 days</span>
+                            </div>
+                            <div class="announcement-item">
+                                <h4>Project Presentation</h4>
+                                <span class="announcement-date">In 7 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

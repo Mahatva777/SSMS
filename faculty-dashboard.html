@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS - Faculty Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-logo">SMS</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#dashboard" class="active">📊 Dashboard</a></li>
+                <li><a href="#classes">👥 My Classes</a></li>
+                <li><a href="#grades">📈 Grade Management</a></li>
+                <li><a href="#attendance">📅 Attendance</a></li>
+                <li><a href="#assignments">📝 Assignments</a></li>
+                <li><a href="#communication">💬 Communication</a></li>
+                <li><a href="#students">👨‍🎓 Students</a></li>
+                <li><a href="#profile">👤 Profile</a></li>
+                <li><a href="index.html" onclick="logout()">🚪 Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <header class="header">
+                <div class="header-left">
+                    <h1>Welcome, <span id="userName">Professor</span>! 👨‍🏫</h1>
+                    <p>Manage your courses and students</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <span>🔍</span>
+                        <input type="text" placeholder="Search students, courses...">
+                    </div>
+                    <div class="notification-icon">🔔</div>
+                    <div class="profile-icon">👤</div>
+                </div>
+            </header>
+
+            <!-- STATS GRID -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <h3>Total Students</h3>
+                        <div class="stat-value">142</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎓</div>
+                    <div class="stat-content">
+                        <h3>Active Classes</h3>
+                        <div class="stat-value">5</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-content">
+                        <h3>Pending Assignments</h3>
+                        <div class="stat-value">23</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3>Graded Submissions</h3>
+                        <div class="stat-value">156</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENT GRID -->
+            <div class="content-grid">
+                <!-- LEFT COLUMN -->
+                <div>
+                    <!-- MY CLASSES CARD -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>My Classes</h2>
+                            <button onclick="addClass()">+ Add Class</button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Course Code</th>
+                                        <th>Course Name</th>
+                                        <th>Section</th>
+                                        <th>Students</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>CS301</td>
+                                        <td>Data Structures</td>
+                                        <td>A</td>
+                                        <td>28</td>
+                                        <td><button onclick="manageClass(1)" class="submit-button" style="padding: 6px 12px; font-size: 12px;">Manage</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CS302</td>
+                                        <td>Web Development</td>
+                                        <td>A</td>
+                                        <td>32</td>
+                                        <td><button onclick="manageClass(2)" class="submit-button" style="padding: 6px 12px; font-size: 12px;">Manage</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CS303</td>
+                                        <td>Database Management</td>
+                                        <td>B</td>
+                                        <td>30</td>
+                                        <td><button onclick="manageClass(3)" class="submit-button" style="padding: 6px 12px; font-size: 12px;">Manage</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CS304</td>
+                                        <td>Software Engineering</td>
+                                        <td>A</td>
+                                        <td>25</td>
+                                        <td><button onclick="manageClass(4)" class="submit-button" style="padding: 6px 12px; font-size: 12px;">Manage</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CS305</td>
+                                        <td>Machine Learning</td>
+                                        <td>B</td>
+                                        <td>27</td>
+                                        <td><button onclick="manageClass(5)" class="submit-button" style="padding: 6px 12px; font-size: 12px;">Manage</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- RECENT SUBMISSIONS -->
+                    <div class="card mt-lg">
+                        <div class="card-header">
+                            <h2>Recent Submissions</h2>
+                            <button onclick="viewAllSubmissions()">View All</button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Assignment</th>
+                                        <th>Course</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Rahul Singh</td>
+                                        <td>Project 1: Data Viz</td>
+                                        <td>CS301</td>
+                                        <td><span class="badge success">Submitted</span></td>
+                                        <td>Today</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Priya Sharma</td>
+                                        <td>Lab Report</td>
+                                        <td>CS303</td>
+                                        <td><span class="badge warning">Pending Grade</span></td>
+                                        <td>Yesterday</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Amit Patel</td>
+                                        <td>Quiz 3</td>
+                                        <td>CS304</td>
+                                        <td><span class="badge error">Late</span></td>
+                                        <td>2 days ago</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div>
+                    <!-- QUICK ACTIONS -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Quick Actions</h2>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <button class="submit-button" onclick="createAssignment()" style="width: 100%;">📝 Create Assignment</button>
+                            <button class="submit-button" onclick="markAttendance()" style="width: 100%; background: #7c3aed;">📅 Mark Attendance</button>
+                            <button class="submit-button" onclick="uploadGrades()" style="width: 100%; background: #059669;">📊 Upload Grades</button>
+                            <button class="submit-button" onclick="sendAnnouncement()" style="width: 100%; background: #d97706;">📢 Send Announcement</button>
+                        </div>
+                    </div>
+
+                    <!-- GRADE DISTRIBUTION -->
+                    <div class="card mt-lg">
+                        <div class="card-header">
+                            <h2>Grade Distribution</h2>
+                        </div>
+                        <div style="display: flex; justify-content: space-around; padding: 20px; text-align: center;">
+                            <div>
+                                <div style="font-size: 28px; font-weight: 700; color: #059669;">24</div>
+                                <div style="font-size: 12px; color: #6b7280;">A Grade</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 28px; font-weight: 700; color: #3b82f6;">32</div>
+                                <div style="font-size: 12px; color: #6b7280;">B Grade</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 28px; font-weight: 700; color: #d97706;">18</div>
+                                <div style="font-size: 12px; color: #6b7280;">C Grade</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 28px; font-weight: 700; color: #dc2626;">5</div>
+                                <div style="font-size: 12px; color: #6b7280;">F Grade</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ANNOUNCEMENTS -->
+                    <div class="card mt-lg">
+                        <div class="card-header">
+                            <h2>Announcements</h2>
+                        </div>
+                        <div id="announcementsList">
+                            <div class="announcement-item">
+                                <h4>Exam Schedule Released</h4>
+                                <span class="announcement-date">Today</span>
+                            </div>
+                            <div class="announcement-item">
+                                <h4>Grade Submission Deadline</h4>
+                                <span class="announcement-date">In 2 days</span>
+                            </div>
+                            <div class="announcement-item">
+                                <h4>Faculty Meeting</h4>
+                                <span class="announcement-date">Next Week</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="faculty.js"></script>
+</body>
+</html>
